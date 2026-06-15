@@ -1,0 +1,426 @@
+/* src/pages/Students.css */
+
+/* ==========================
+   GLOBAL VARIABLES (Light Theme)
+========================== */
+:root {
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --secondary: #8b5cf6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================
+   GLOBAL RESET
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--gray-50);
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ==========================
+   MAIN LAYOUT
+========================== */
+.students-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ==========================
+   SIDEBAR (White theme)
+========================== */
+.sidebar {
+  width: 280px;
+  background: var(--white);
+  color: var(--text-dark);
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  z-index: 100;
+  border-right: 1px solid var(--gray-200);
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: var(--gray-100);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 10px;
+}
+
+.logo {
+  padding: 28px 24px;
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.logo h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo span {
+  font-size: 11px;
+  opacity: 0.7;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.menu {
+  list-style: none;
+  padding: 0 16px;
+}
+
+.menu li {
+  margin-bottom: 8px;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.menu li a::before {
+  content: "📊";
+  font-size: 18px;
+}
+
+.menu li:nth-child(2) a::before {
+  content: "👥";
+}
+
+.menu li:nth-child(3) a::before {
+  content: "📝";
+}
+
+.menu li:nth-child(4) a::before {
+  content: "📅";
+}
+
+.menu li:nth-child(5) a::before {
+  content: "📈";
+}
+
+.menu li:nth-child(6) a::before {
+  content: "💡";
+}
+
+.menu li a:hover {
+  background: var(--gray-50);
+  color: var(--primary);
+}
+
+.menu li.active a {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.menu li.active a::before {
+  color: white;
+}
+
+/* ==========================
+   CONTENT AREA
+========================== */
+.students-main {
+  margin-left: 280px;
+  width: calc(100% - 280px);
+  padding: 30px;
+  min-height: 100vh;
+  background: var(--gray-50);
+}
+
+/* ==========================
+   TOP SECTION
+========================== */
+.top-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.top-section h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-dark);
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: var(--text-dark);
+}
+
+.add-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: var(--primary-dark);
+}
+
+/* ==========================
+   FORM STYLES
+========================== */
+.form-box {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-box input {
+  padding: 12px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  color: var(--text-dark);
+  background: var(--white);
+}
+
+.form-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-box button {
+  grid-column: span 2;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--success);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.form-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: #059669;
+}
+
+.form-box button:last-child {
+  background: var(--gray-500);
+  margin-top: 0;
+}
+
+.form-box button:last-child:hover {
+  background: var(--gray-600);
+}
+
+/* ==========================
+   TABLE STYLES (White theme)
+========================== */
+.table-box {
+  background: var(--white);
+  border-radius: 16px;
+  overflow-x: auto;
+  box-shadow: var(--shadow-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+thead {
+  background: var(--gray-100);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+th {
+  padding: 15px;
+  color: var(--text-dark);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 14px;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+tbody tr:hover {
+  background: var(--gray-50);
+  transition: all 0.3s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--gray-50);
+}
+
+tbody tr:nth-child(even):hover {
+  background-color: var(--gray-100);
+}
+
+/* ==========================
+   DELETE BUTTON
+========================== */
+.delete-btn {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  background: #dc2626;
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 260px;
+  }
+  
+  .students-main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+  }
+  
+  .students-main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+  
+  .form-box {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-box button {
+    grid-column: span 1;
+  }
+  
+  .top-section {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .top-section h1 {
+    font-size: 24px;
+  }
+  
+  .add-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .students-main {
+    padding: 15px;
+  }
+  
+  .form-box {
+    padding: 20px;
+  }
+  
+  th, td {
+    padding: 10px;
+    font-size: 12px;
+  }
+  
+  .delete-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}

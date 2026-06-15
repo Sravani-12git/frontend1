@@ -1,0 +1,391 @@
+/* src/pages/Reports.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f6f9;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ==========================
+   MAIN LAYOUT
+========================== */
+.reports-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+.sidebar {
+  width: 280px;
+  background: linear-gradient(180deg, #1f2937 0%, #0f172a 100%);
+  color: white;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.logo {
+  padding: 28px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.logo h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo span {
+  font-size: 11px;
+  opacity: 0.6;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.menu {
+  list-style: none;
+  padding: 0 16px;
+}
+
+.menu li {
+  margin-bottom: 8px;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.menu li a::before {
+  content: "📊";
+  font-size: 18px;
+}
+
+.menu li:nth-child(2) a::before {
+  content: "👥";
+}
+
+.menu li:nth-child(3) a::before {
+  content: "📝";
+}
+
+.menu li:nth-child(4) a::before {
+  content: "📅";
+}
+
+.menu li:nth-child(5) a::before {
+  content: "📈";
+}
+
+.menu li:nth-child(6) a::before {
+  content: "💡";
+}
+
+.menu li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  transform: translateX(4px);
+}
+
+.menu li.active a {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ==========================
+   MAIN CONTENT
+========================== */
+.reports-main {
+  margin-left: 280px;
+  width: calc(100% - 280px);
+  padding: 30px;
+  min-height: 100vh;
+}
+
+/* ==========================
+   DEPARTMENT SELECTOR
+========================== */
+.dept-selector {
+  background: white;
+  padding: 20px 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dept-selector label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #6b7280;
+  letter-spacing: 1px;
+}
+
+.dept-selector select {
+  padding: 10px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  min-width: 250px;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.dept-selector select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* ==========================
+   DEPARTMENT OVERVIEW CARD
+========================== */
+.dept-overview-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  padding: 25px 30px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+.dept-info h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.dept-stats {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.dept-metrics {
+  display: flex;
+  gap: 40px;
+}
+
+.metric {
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 11px;
+  opacity: 0.8;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* ==========================
+   TOP PERFORMER CARD
+========================== */
+.top-performer-card {
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  border-radius: 16px;
+  padding: 20px 25px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: white;
+}
+
+.top-performer-avatar {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.top-performer-label {
+  font-size: 11px;
+  opacity: 0.8;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.top-performer-cgpa {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.top-performer-name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ==========================
+   GRADE SECTION
+========================== */
+.grade-section {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.grade-section h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.grade-chart-container {
+  width: 100%;
+  height: 280px;
+}
+
+/* ==========================
+   SUBJECT SECTION
+========================== */
+.subject-section {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.subject-section h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #6b7280;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ==========================
+   NO DATA
+========================== */
+.no-data {
+  text-align: center;
+  padding: 60px;
+  background: white;
+  border-radius: 16px;
+  color: #9ca3af;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media (max-width: 1024px) {
+  .dept-overview-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  
+  .dept-metrics {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+  }
+  
+  .reports-main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+  
+  .dept-selector {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .dept-selector select {
+    width: 100%;
+  }
+  
+  .dept-metrics {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .top-performer-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .reports-main {
+    padding: 15px;
+  }
+  
+  .dept-overview-card {
+    padding: 20px;
+  }
+  
+  .metric-value {
+    font-size: 24px;
+  }
+  
+  .top-performer-cgpa {
+    font-size: 28px;
+  }
+}
